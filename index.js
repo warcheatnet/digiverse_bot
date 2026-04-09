@@ -29,7 +29,7 @@ client.once('clientReady', () => {
 // =========================
 client.on('guildMemberAdd', async (member) => {
 
-  const channel = member.guild.channels.cache.get(config.welcomeChannelId);
+  const channel = member.guild.channels.cache.get(process.env.WELCOME_CHANNEL);
   if (!channel) return;
 
   // 📊 Hitung jumlah member
@@ -99,17 +99,17 @@ client.on('interactionCreate', async (interaction) => {
 
   try {
     if (interaction.customId === 'verify') {
-      await member.roles.add(config.studentRoleId);
+      await member.roles.add(process.env.STUDENT_ROLE);
       return interaction.reply({ content: '✅ Kamu sekarang adalah Student!', ephemeral: true });
     }
 
     if (interaction.customId === 'gamer') {
-      await member.roles.add(config.gamerRoleId);
+      await member.roles.add(process.env.GAME_ROLE);
       return interaction.reply({ content: '🕹️ Role Gamer berhasil diberikan!', ephemeral: true });
     }
 
     if (interaction.customId === 'artist') {
-      await member.roles.add(config.artistRoleId);
+      await member.roles.add(process.env.ARTIST_ROLE);
       return interaction.reply({ content: '🎨 Role Artist berhasil diberikan!', ephemeral: true });
     }
 
