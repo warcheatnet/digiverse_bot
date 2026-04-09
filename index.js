@@ -104,7 +104,7 @@ client.on('interactionCreate', async (interaction) => {
     }
 
     if (interaction.customId === 'gamer') {
-      await member.roles.add(process.env.GAME_ROLE);
+      await member.roles.add(process.env.GAMER_ROLE);
       return interaction.reply({ content: '🕹️ Role Gamer berhasil diberikan!', ephemeral: true });
     }
 
